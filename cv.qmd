@@ -8,28 +8,28 @@ title: "Curriculum Vitae"
 
 **Internal Medicine Residency** | Loyola University Medical Center | 2021–2024
 
-**University of Rochester School of Medicine** | Rochester, NY
+**University of Rochester School of Medicine** | Rochester, NY\
 Doctor of Medicine | 2021
 
-**Whitman College** | Walla Walla, WA
+**Whitman College** | Walla Walla, WA\
 BA, Biochemistry, Biophysics, and Molecular Biology | 2014
 
 
 ## Research Experience
 
-**Postdoctoral Research Fellow** | University of Chicago | 2025–Present
+**Postdoctoral Research Fellow** | University of Chicago | 2025–Present\
 Microbiome- and metabolite-based strategies to enhance CAR-T cell therapy; designed a 10-strain live biotherapeutic and authored FDA-authorized IND 32709 for a first-in-human trial (PI: Thomas Gajewski, MD, PhD)
 
-**Research Scholar** | Loyola University Medical Center | 2022–2024
+**Research Scholar** | Loyola University Medical Center | 2022–2024\
 Machine learning prediction of toxicity and outcomes after CAR-T therapy
 
-**Machine Learning Fellow** | University of Rochester Medical Center | 2019–2021
+**Machine Learning Fellow** | University of Rochester Medical Center | 2019–2021\
 Stacked machine learning models for biomarker-based preoperative diagnosis of pelvic masses
 
-**Research Fellow and Bioinformatician** | SEngine / Cure First | 2016–2019
+**Research Fellow and Bioinformatician** | SEngine / Cure First | 2016–2019\
 Functional genomic and drug combination screens in patient-derived organoids
 
-**Research Assistant** | Fred Hutchinson Cancer Research Center | 2014–2016
+**Research Assistant** | Fred Hutchinson Cancer Research Center | 2014–2016\
 Functional genomic screens in patient-derived ovarian and head and neck cancer models
 
 
