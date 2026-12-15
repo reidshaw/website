@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MICRO-CART allocation tables</title>
+<meta name="claude:search" content="A one-page tool that generates stratified permuted-block randomization tables for a REDCap study. The user enters a seed, chooses a development or production table, and downloads a blinded upload file and an unblinded key. It looks like a plain, formal form with a summary of balanced blocks for four strata.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d6170,#a3a7b8);--line:light-dark(#dcdde3,#2b2d40);--acc:light-dark(#1d2bd8,#8c95ff);--accbg:light-dark(#eef0ff,#181b3a);--warn:light-dark(#a3130f,#ff8a80);--warnbg:light-dark(#fff1f0,#2a1214);--a:light-dark(#1d2bd8,#8c95ff);--b:light-dark(#9aa0b4,#5a5f78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+button,input{font:inherit}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0d0e18)}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(32px,5vw,46px)}
+header p{color:var(--mute);margin:10px 0 0;max-width:68ch}
+</style>
+<header class="band"><div class="wrap">
+<h1>MICRO-CART allocation tables</h1>
+<p>IRB26-1042 · Protocol v21 §13.1, 13.4, 14.1 · 1:1 LBP : placebo, 4 strata, permuted blocks of 2 or 4. Everything runs in this browser; nothing is sent anywhere. Output is identical to <code>micro_cart_allocation.R</code> for the same seed.</p>
+</div></header>
+
+<style>
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 28px;align-items:end}
+label{display:block;font-weight:600;margin-bottom:6px}
+.hint{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+input[type=text],input[type=number]{width:100%;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.seedrow{display:flex;gap:8px}
+.seedrow input{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{flex:1;margin:0;text-align:center;font-weight:500;min-height:44px;display:grid;place-items:center;cursor:pointer;padding:0 10px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{color:var(--acc);font-weight:600}
+.seg label:has(input:checked){background:var(--accbg)}
+.seg label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:-3px}
+.go{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#err{color:var(--warn);font-weight:500}
+.notice{border-radius:10px;padding:14px 16px;margin-top:22px;font-size:15px}
+.notice.prod{background:var(--warnbg);color:var(--warn)}
+.notice.dev{background:var(--accbg)}
+</style>
+<section class="band"><div class="wrap">
+<form id="f" novalidate>
+  <div>
+    <label for="seed">Seed</label>
+    <div class="seedrow"><input id="seed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 48213907"><button type="button" id="pick">Random</button></div>
+    <span class="hint">Whole number, 1 to 2,147,483,646. Write it down privately before generating.</span>
+  </div>
+  <div>
+    <label>Table</label>
+    <div class="seg" role="radiogroup" aria-label="Table">
+      <label><input type="radio" name="env" id="env-dev" value="dev" checked><span>Development</span></label>
+      <label><input type="radio" name="env" id="env-prod" value="prod"><span>Production</span></label>
+    </div>
+    <span class="hint">Dev numbers 1000–4999, arm visible. Prod numbers 5000–9999, arm blank.</span>
+  </div>
+  <div>
+    <label for="per">Minimum slots per stratum</label>
+    <input id="per" type="number" min="2" max="500" step="1" value="40">
+    <span class="hint">Protocol default is 40.</span>
+  </div>
+  <div class="go"><button class="pri" type="submit" id="gen">Generate tables</button><span id="err" role="alert"></span></div>
+</form>
+<div id="envnote" class="notice dev">Development table: for testing the REDCap setup. Safe to share with the blinded team. Seed 20261009 is the documented dev seed.</div>
+</div></section>
+
+<style>
+#out{border-top:1px solid var(--line)}
+#out[hidden]{display:none}
+#out h2{font-size:clamp(26px,3.6vw,34px)}
+.meta{color:var(--mute);margin:8px 0 22px}
+.strata{display:grid;gap:18px}
+.st{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 18px;align-items:center}
+.st b{font-weight:600}
+.st small{display:block;color:var(--mute);font-size:14px}
+.strip{display:flex;flex-wrap:wrap;gap:3px}
+.blk{height:22px;border-radius:4px;background:var(--accbg);border:1px solid var(--acc)}
+.blk.s2{width:18px}.blk.s4{width:40px}
+.ok{color:var(--acc);font-weight:600}
+@media(max-width:600px){.st{grid-template-columns:1fr}}
+.legend{color:var(--mute);font-size:14px;margin-top:14px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:30px}
+.file{border:1px solid var(--line);border-radius:12px;padding:18px}
+.file.key{border-color:var(--warn)}
+.file h3{margin:0 0 4px;font-size:17px;overflow-wrap:anywhere}
+.file p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.file.key p strong{color:var(--warn)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.st-msg{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
+</style>
+<section id="out" class="band" hidden><div class="wrap">
+<h2 id="title"></h2>
+<p class="meta" id="meta"></p>
+<div class="strata" id="strata"></div>
+<p class="legend">Each tile is one block, short = 2 slots, long = 4 slots. Every block holds equal A and B; arms are not shown here.</p>
+<div class="files">
+  <div class="file">
+    <h3 id="upName"></h3>
+    <p>Upload to REDCap → Randomization → Setup → Step 3. <span id="upNote"></span></p>
+    <div class="btns"><button class="pri" type="button" id="dlUp">Download</button><button type="button" id="cpUp">Copy CSV</button></div>
+    <div class="st-msg" id="msgUp" role="status"></div>
+  </div>
+  <div class="file key">
+    <h3 id="keyName"></h3>
+    <p><strong>Unblinded.</strong> Independent statistician and unblinded pharmacist only. Never store in REDCap, a shared drive, email or GitHub.</p>
+    <div class="btns"><button class="pri" type="button" id="dlKey">Download</button><button type="button" id="cpKey">Copy CSV</button></div>
+    <div class="st-msg" id="msgKey" role="status"></div>
+  </div>
+</div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+<footer class="band"><div class="wrap">
+<p>Random numbers use R's Mersenne-Twister with <code>sample.kind = "Rejection"</code>, ported exactly, so the same seed reproduces the same table here and in R 3.6 or later. Inputs are not saved; reloading clears the page.</p>
+<p>If the Download buttons do nothing, save this page as an HTML file and open it from your computer, or use Copy CSV and paste into a plain-text file saved with a .csv name.</p>
+</div></footer>
+
+<script>
+// MICRO-CART allocation core: exact port of R's Mersenne-Twister + sample.kind="Rejection",
+// so a seed gives the identical table to micro_cart_allocation.R.
+const STRATA = [
+  { rand_dx: 1, rand_abx: 0, label: "LBCL / no anaerobic abx" },
+  { rand_dx: 1, rand_abx: 1, label: "LBCL / anaerobic abx" },
+  { rand_dx: 2, rand_abx: 0, label: "MM / no anaerobic abx" },
+  { rand_dx: 2, rand_abx: 1, label: "MM / anaerobic abx" },
+];
+const ARMS = ["A", "B"];
+const BLOCK_SIZES = [2, 4];
+
+function RRng(seed) {
+  // set.seed(seed): initial scrambling, then fill 625 Int32 slots (R RNG.c RNG_Init)
+  let s = seed >>> 0;
+  for (let j = 0; j < 50; j++) s = (Math.imul(69069, s) + 1) >>> 0;
+  const iseed = new Uint32Array(625);
+  for (let j = 0; j < 625; j++) { s = (Math.imul(69069, s) + 1) >>> 0; iseed[j] = s; }
+  const N = 624, M = 397;
+  const mt = iseed.subarray(1);
+  let mti = N; // FixupSeeds: dummy[0] = 624
+  const mag01 = [0, 0x9908b0df];
+  function genrand() {
+    let y;
+    if (mti >= N) {
+      let kk;
+      for (kk = 0; kk < N - M; kk++) {
+        y = (mt[kk] & 0x80000000) | (mt[kk + 1] & 0x7fffffff);
+        mt[kk] = mt[kk + M] ^ (y >>> 1) ^ mag01[y & 1];
+      }
+      for (; kk < N - 1; kk++) {
+        y = (mt[kk] & 0x80000000) | (mt[kk + 1] & 0x7fffffff);
+        mt[kk] = mt[kk + (M - N)] ^ (y >>> 1) ^ mag01[y & 1];
+      }
+      y = (mt[N - 1] & 0x80000000) | (mt[0] & 0x7fffffff);
+      mt[N - 1] = mt[M - 1] ^ (y >>> 1) ^ mag01[y & 1];
+      mti = 0;
+    }
+    y = mt[mti++];
+    y ^= y >>> 11;
+    y ^= (y << 7) & 0x9d2c5680;
+    y ^= (y << 15) & 0xefc60000;
+    y ^= y >>> 18;
+    return (y >>> 0) * 2.3283064365386963e-10;
+  }
+  const i2_32m1 = 2.328306437080797e-10;
+  function unif() {
+    const v = genrand();
+    if (v <= 0) return 0.5 * i2_32m1;
+    if (1 - v <= 0) return 1 - 0.5 * i2_32m1;
+    return v;
+  }
+  function rbits(bits) {
+    let v = 0;
+    for (let n = 0; n <= bits; n += 16) {
+      const v1 = Math.floor(unif() * 65536);
+      v = 65536 * v + v1;
+    }
+    return v % Math.pow(2, bits); // bits <= 31 here, so exact
+  }
+  function unifIndex(dn) {
+    if (dn <= 0) return 0;
+    const bits = Math.ceil(Math.log2(dn));
+    let dv;
+    do { dv = rbits(bits); } while (dn <= dv);
+    return dv;
+  }
+  // sample.int(n, size) without replacement -> 1-based integers
+  function sampleInt(n, size) {
+    if (size === undefined) size = n;
+    const x = []; for (let i = 0; i < n; i++) x.push(i);
+    const out = [];
+    for (let i = 0; i < size; i++) {
+      const j = unifIndex(n);
+      out.push(x[j] + 1);
+      x[j] = x[--n];
+    }
+    return out;
+  }
+  return { sampleInt };
+}
+
+function buildTables(env, seed, perStratum) {
+  const rng = RRng(seed);
+  const strataRows = STRATA.map(() => {
+    const rows = []; let blockNo = 0;
+    while (rows.length < perStratum) {
+      blockNo++;
+      const size = BLOCK_SIZES[rng.sampleInt(BLOCK_SIZES.length, 1)[0] - 1];
+      let block = []; for (let r = 0; r < size / 2; r++) block = block.concat(ARMS);
+      block = rng.sampleInt(block.length).map(i => block[i - 1]);
+      block.forEach((arm, p) => rows.push({ block: blockNo, block_size: size, pos: p + 1, arm }));
+    }
+    return rows;
+  });
+  const total = strataRows.reduce((a, r) => a + r.length, 0);
+  const lo = env === "dev" ? 1000 : 5000, hi = env === "dev" ? 4999 : 9999;
+  const range = hi - lo + 1;
+  if (total > range) throw new Error("Not enough randomization numbers for " + total + " slots");
+  const numbers = rng.sampleInt(range, total).map(i => lo + i - 1);
+
+  const key = [], upload = []; let i = 0;
+  strataRows.forEach((rows, k) => {
+    const s = STRATA[k];
+    rows.forEach((r, seq) => {
+      const num = numbers[i++];
+      key.push([num, r.arm, r.arm === "A" ? "LBP" : "Placebo", s.rand_dx, s.rand_abx, s.label,
+                seq + 1, r.block, r.block_size, r.pos]);
+      upload.push([num, env === "dev" ? r.arm : "", s.rand_dx, s.rand_abx]);
+    });
+  });
+
+  // Self-checks (same as the R script)
+  const summary = strataRows.map((rows, k) => {
+    const A = rows.filter(r => r.arm === "A").length, B = rows.length - A;
+    if (A !== B) throw new Error("Imbalance within complete blocks in " + STRATA[k].label);
+    const firsts = rows.filter(r => r.pos === 1);
+    return { label: STRATA[k].label, n: rows.length, A, B,
+             size2: firsts.filter(r => r.block_size === 2).length,
+             size4: firsts.filter(r => r.block_size === 4).length,
+             blocks: firsts.map(r => r.block_size) };
+  });
+  if (new Set(numbers).size !== total) throw new Error("Duplicate randomization numbers");
+
+  const csv = (header, rows) => [header, ...rows].map(r => r.join(",")).join("\r\n") + "\r\n";
+  const prefix = "MICRO-CART_alloc_" + env.toUpperCase();
+  return {
+    total, summary,
+    uploadName: prefix + "_redcap_upload.csv",
+    keyName: prefix + "_UNBLINDED_key.csv",
+    uploadCsv: csv(["redcap_randomization_number", "redcap_randomization_group", "rand_dx", "rand_abx"], upload),
+    keyCsv: csv(["redcap_randomization_number", "arm", "arm_label", "rand_dx", "rand_abx", "stratum",
+                 "seq_in_stratum", "block", "block_size", "pos_in_block"], key),
+  };
+}
+
+
+{
+const $=id=>document.getElementById(id);
+const MAXSEED=2147483646;
+let result=null, dl=null, dlTried=false;
+const hosted=!!(window.claude&&window.claude.use);
+if(hosted){window.claude.use("downloads").then(d=>{dl=d;dlTried=true}).catch(()=>{dlTried=true})}
+
+function envVal(){return document.querySelector('input[name=env]:checked').value}
+function setNote(){
+  const p=envVal()==="prod", n=$("envnote");
+  n.className="notice "+(p?"prod":"dev");
+  n.textContent=p?"Production table: independent statistician only. Use a private seed, generate once, and never share the seed or the key file with the blinded team."
+                 :"Development table: for testing the REDCap setup. Safe to share with the blinded team. Seed 20261009 is the documented dev seed.";
+}
+document.querySelectorAll('input[name=env]').forEach(r=>r.addEventListener("change",()=>{setNote();clearOut()}));
+["seed","per"].forEach(id=>$(id).addEventListener("input",clearOut));
+function clearOut(){result=null;$("out").hidden=true;$("err").textContent=""}
+
+$("pick").addEventListener("click",()=>{
+  const a=new Uint32Array(1); let s=0;
+  while(s<1||s>MAXSEED){crypto.getRandomValues(a);s=a[0]>>>1}
+  $("seed").value=String(s);clearOut();$("seed").focus();
+});
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const raw=$("seed").value.trim().replace(/,/g,"");
+  if(!/^\d+$/.test(raw)){$("err").textContent="Enter a whole-number seed.";return}
+  const seed=Number(raw);
+  if(seed<1||seed>MAXSEED){$("err").textContent="Seed must be between 1 and 2,147,483,646.";return}
+  const per=Number($("per").value);
+  if(!Number.isInteger(per)||per<2||per>500){$("err").textContent="Minimum slots per stratum must be a whole number from 2 to 500.";return}
+  try{result=buildTables(envVal(),seed,per)}catch(x){$("err").textContent=x.message;return}
+  $("err").textContent="";render(envVal());
+});
+
+function render(env){
+  const r=result;
+  $("title").textContent=(env==="prod"?"Production":"Development")+" table: "+r.total+" slots";
+  $("meta").innerHTML='<span class="ok">Checks passed</span> · every block 1:1, all randomization numbers unique, at least '+Number($("per").value)+' slots per stratum';
+  $("strata").innerHTML=r.summary.map(s=>
+    '<div class="st"><div><b>'+s.label+'</b><small>n = '+s.n+' · A '+s.A+' · B '+s.B+' · '+s.size2+'×2, '+s.size4+'×4</small></div><div class="strip">'+
+    s.blocks.map(b=>'<span class="blk s'+b+'"></span>').join("")+'</div></div>').join("");
+  $("upName").textContent=r.uploadName; $("keyName").textContent=r.keyName;
+  $("upNote").textContent=env==="prod"?"The arm column is blank, so REDCap never holds assignments.":"Development only: the arm column is filled for testing.";
+  ["msgUp","msgKey"].forEach(id=>$(id).textContent="");
+  $("out").hidden=false; $("out").scrollIntoView({block:"start"});
+}
+
+async function save(name,text,msg){
+  $(msg).textContent="";
+  if(hosted){
+    if(!dlTried){$(msg).textContent="Download is still starting up; try again in a moment, or use Copy CSV.";return}
+    if(!dl){$(msg).textContent="Downloads aren't available in this view. Use Copy CSV, or save this page and open it from your computer.";return}
+    try{await dl.save({filename:name,data:text});$(msg).textContent="Saved "+name+"."}
+    catch(x){$(msg).textContent="Download was not completed. Try again, or use Copy CSV."}
+    return;
+  }
+  const u=URL.createObjectURL(new Blob([text],{type:"text/csv"}));
+  const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);$(msg).textContent="Saved "+name+" to your downloads folder.";
+}
+async function copy(text,msg){
+  try{await navigator.clipboard.writeText(text);$(msg).textContent="CSV copied. Paste into a plain-text file and save it with the file name above."}
+  catch(x){$(msg).textContent="Copy was blocked by the browser."}
+}
+$("dlUp").addEventListener("click",()=>result&&save(result.uploadName,result.uploadCsv,"msgUp"));
+$("dlKey").addEventListener("click",()=>result&&save(result.keyName,result.keyCsv,"msgKey"));
+$("cpUp").addEventListener("click",()=>result&&copy(result.uploadCsv,"msgUp"));
+$("cpKey").addEventListener("click",()=>result&&copy(result.keyCsv,"msgKey"));
+setNote();
+}
+</script>
+</body>
+</html>
