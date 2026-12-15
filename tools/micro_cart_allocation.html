@@ -51,6 +51,7 @@ input[type=text],input[type=number]{width:100%;min-height:44px;font-size:16px;pa
 .seg label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:-3px}
 .go{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 #err{color:var(--warn);font-weight:500}
+.fixed{margin:0;min-height:44px;display:flex;align-items:center;font-size:16px}
 .notice{border-radius:10px;padding:14px 16px;margin-top:22px;font-size:15px}
 .notice.prod{background:var(--warnbg);color:var(--warn)}
 .notice.dev{background:var(--accbg)}
@@ -71,9 +72,9 @@ input[type=text],input[type=number]{width:100%;min-height:44px;font-size:16px;pa
     <span class="hint">Dev numbers 1000–4999, arm visible. Prod numbers 5000–9999, arm blank.</span>
   </div>
   <div>
-    <label for="per">Minimum slots per stratum</label>
-    <input id="per" type="number" min="2" max="500" step="1" value="40">
-    <span class="hint">Protocol default is 40.</span>
+    <label>Slots per stratum</label>
+    <p class="fixed">At least 40</p>
+    <span class="hint">Fixed by the protocol; not adjustable.</span>
   </div>
   <div class="go"><button class="pri" type="submit" id="gen">Generate tables</button><span id="err" role="alert"></span></div>
 </form>
@@ -273,7 +274,7 @@ function buildTables(env, seed, perStratum) {
 
 {
 const $=id=>document.getElementById(id);
-const MAXSEED=2147483646;
+const MAXSEED=2147483646, PER_STRATUM=40;
 let result=null, dl=null, dlTried=false;
 const hosted=!!(window.claude&&window.claude.use);
 if(hosted){window.claude.use("downloads").then(d=>{dl=d;dlTried=true}).catch(()=>{dlTried=true})}
@@ -286,7 +287,7 @@ function setNote(){
                  :"Development table: for testing the REDCap setup. Safe to share with the blinded team. Seed 20261009 is the documented dev seed.";
 }
 document.querySelectorAll('input[name=env]').forEach(r=>r.addEventListener("change",()=>{setNote();clearOut()}));
-["seed","per"].forEach(id=>$(id).addEventListener("input",clearOut));
+$("seed").addEventListener("input",clearOut);
 function clearOut(){result=null;$("out").hidden=true;$("err").textContent=""}
 
 $("pick").addEventListener("click",()=>{
@@ -301,8 +302,7 @@ $("f").addEventListener("submit",e=>{
   if(!/^\d+$/.test(raw)){$("err").textContent="Enter a whole-number seed.";return}
   const seed=Number(raw);
   if(seed<1||seed>MAXSEED){$("err").textContent="Seed must be between 1 and 2,147,483,646.";return}
-  const per=Number($("per").value);
-  if(!Number.isInteger(per)||per<2||per>500){$("err").textContent="Minimum slots per stratum must be a whole number from 2 to 500.";return}
+  const per=PER_STRATUM;
   try{result=buildTables(envVal(),seed,per)}catch(x){$("err").textContent=x.message;return}
   $("err").textContent="";render(envVal());
 });
@@ -310,7 +310,7 @@ $("f").addEventListener("submit",e=>{
 function render(env){
   const r=result;
   $("title").textContent=(env==="prod"?"Production":"Development")+" table: "+r.total+" slots";
-  $("meta").innerHTML='<span class="ok">Checks passed</span> · every block 1:1, all randomization numbers unique, at least '+Number($("per").value)+' slots per stratum';
+  $("meta").innerHTML='<span class="ok">Checks passed</span> · every block 1:1, all randomization numbers unique, at least '+PER_STRATUM+' slots per stratum';
   $("strata").innerHTML=r.summary.map(s=>
     '<div class="st"><div><b>'+s.label+'</b><small>n = '+s.n+' · A '+s.A+' · B '+s.B+' · '+s.size2+'×2, '+s.size4+'×4</small></div><div class="strip">'+
     s.blocks.map(b=>'<span class="blk s'+b+'"></span>').join("")+'</div></div>').join("");
