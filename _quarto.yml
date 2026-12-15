@@ -2,6 +2,7 @@ project:
   type: website
   resources:
     - tools/micro_cart_allocation.html
+    - files/reid_shaw_cv.pdf
 
 website:
   title: "Reid Shaw"
