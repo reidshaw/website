@@ -4,37 +4,60 @@ title: "Curriculum Vitae"
 #
 ## Education
 
-**Whitman College** | Walla Walla, WA  
-Biophysics, Biochemistry, and Molecular Biology | 2014
+**Hematology and Oncology Fellowship** | University of Chicago | 2024–2027
 
-**University of Rochester School of Medicine** | Rochester, NY  
+**Internal Medicine Residency** | Loyola University Medical Center | 2021–2024
+
+**University of Rochester School of Medicine** | Rochester, NY
 Doctor of Medicine | 2021
 
+**Whitman College** | Walla Walla, WA
+BA, Biochemistry, Biophysics, and Molecular Biology | 2014
 
-## Professional Experience
 
-**Hematology and Oncology Fellow** | University of Chicago | 2024-Present
+## Research Experience
 
-**Internal Medicine Resident** | Loyola University Medical Center | 2021-2024
+**Postdoctoral Research Fellow** | University of Chicago | 2025–Present
+Microbiome- and metabolite-based strategies to enhance CAR-T cell therapy; designed a 10-strain live biotherapeutic and authored FDA-authorized IND 32709 for a first-in-human trial (PI: Thomas Gajewski, MD, PhD)
 
-**Bioinformatician** | SEngine Precision Medicine | 2015-2017
+**Research Scholar** | Loyola University Medical Center | 2022–2024
+Machine learning prediction of toxicity and outcomes after CAR-T therapy
 
-**Research Assistant** | Fred Hutchinson Cancer Research Center | 2014-2015
+**Machine Learning Fellow** | University of Rochester Medical Center | 2019–2021
+Stacked machine learning models for biomarker-based preoperative diagnosis of pelvic masses
+
+**Research Fellow and Bioinformatician** | SEngine / Cure First | 2016–2019
+Functional genomic and drug combination screens in patient-derived organoids
+
+**Research Assistant** | Fred Hutchinson Cancer Research Center | 2014–2016
+Functional genomic screens in patient-derived ovarian and head and neck cancer models
+
+
+## Clinical Trials
+
+**MICRO-CART** (Microbiome Intervention for CAR-T Optimization and Response) | IND and protocol author; incoming PI | FDA IND 32709 | NCT07871747
+
+**Checkpoint Inhibitor Immunotherapy in Combination with Lactulose in Advanced Cancer** | Phase I/II | Co-investigator | NCT07354100
 
 #
 
-## Selected Peer-Reviewed Publications
+## Selected Publications
 
-**Shaw R**, et al. "Assessing AML-based risk criteria in patients with accelerated/blast-phase MPN treated with less-intensive therapy." *Blood Advances*. 2025. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/39969200/)] 
+**Shaw R**, Olson D. "Timing Is Not Everything: Reassessing Chrono-Immunotherapy in Clinical Practice." *JCO Oncology Practice*. 2026. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/42361284/)]
 
-**Shaw R**, et al. "Assessing the Predictive Value of Methicillin-Resistant Staphylococcus aureus Nares Colonization Among Transplant Recipients and Patients With Neutropenia." *Open Forum Infectious Disease*. 2024. [[Pubmed](https://pubmed.ncbi.nlm.nih.gov/39050229/)] 
+Amouzegar A\*, **Shaw R\***, et al. "Stepping on the Gas or Hitting the Brakes: Response-Driven Therapy for Melanoma." *ASCO Educational Book*. 2026. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/42462189/)]
 
-**Shaw R**, et al. "Multicenter analysis of immunosuppressive medications on the risk of malignancy following adult solid organ transplantation." *Frontiers in Oncology*. 2023. [[Pubmed](https://pmc.ncbi.nlm.nih.gov/articles/PMC10313202/)] 
+**Shaw R**, et al. "Assessing AML-based risk criteria in patients with accelerated/blast-phase MPN treated with less-intensive therapy." *Blood Advances*. 2025. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/39969200/)]
 
-**Shaw R**, et al. "Stacking Machine Learning Algorithms for Biomarker-Based Preoperative Diagnosis of a Pelvic Mass." *Cancers (Basel)*. 2022. [[Pubmed](https://pubmed.ncbi.nlm.nih.gov/35267599/)] 
+**Shaw R**, et al. "Assessing the Predictive Value of Methicillin-Resistant Staphylococcus aureus Nares Colonization Among Transplant Recipients and Patients With Neutropenia." *Open Forum Infectious Diseases*. 2024. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/39050229/)]
+
+**Shaw R**, et al. "Multicenter analysis of immunosuppressive medications on the risk of malignancy following adult solid organ transplantation." *Frontiers in Oncology*. 2023. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/37397376/)]
+
+**Shaw R**, et al. "Stacking Machine Learning Algorithms for Biomarker-Based Preoperative Diagnosis of a Pelvic Mass." *Cancers (Basel)*. 2022. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/35267599/)]
+
+Lui GY\*, **Shaw R\***, et al. "Functional genomic screens identify SRC, BET, and BCL2 family inhibitors as novel synergistic drug combinations with the PARP inhibitor rucaparib in patient-derived ovarian cancer cells." *EBioMedicine*. 2020. [[PubMed](https://pubmed.ncbi.nlm.nih.gov/32927276/)]
 
 #
 ##
 
 [Download Full CV (PDF)](files/reid_shaw_cv.pdf){.btn .btn-primary}
-
