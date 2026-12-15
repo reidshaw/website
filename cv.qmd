@@ -60,4 +60,4 @@ Lui GY\*, **Shaw R\***, et al. "Functional genomic screens identify SRC, BET, an
 #
 ##
 
-[Download Full CV (PDF)](files/reid_shaw_cv.pdf){.btn .btn-primary}
+[Download Full CV (PDF)](files/reid_shaw_cv.pdf?v=2026-12-15){.btn .btn-primary}
