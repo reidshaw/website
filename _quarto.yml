@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - tools/micro_cart_allocation.html
 
 website:
   title: "Reid Shaw"
