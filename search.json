@@ -1,47 +1,5 @@
 [
   {
-    "objectID": "cv.html",
-    "href": "cv.html",
-    "title": "Curriculum Vitae",
-    "section": "",
-    "text": "Whitman College | Walla Walla, WA\nBiophysics, Biochemistry, and Molecular Biology | 2014\nUniversity of Rochester School of Medicine | Rochester, NY\nDoctor of Medicine | 2021\n\n\n\nHematology and Oncology Fellow | University of Chicago | 2024-Present\nInternal Medicine Resident | Loyola University Medical Center | 2021-2024\nBioinformatician | SEngine Precision Medicine | 2015-2017\nResearch Assistant | Fred Hutchinson Cancer Research Center | 2014-2015"
-  },
-  {
-    "objectID": "cv.html#education",
-    "href": "cv.html#education",
-    "title": "Curriculum Vitae",
-    "section": "",
-    "text": "Whitman College | Walla Walla, WA\nBiophysics, Biochemistry, and Molecular Biology | 2014\nUniversity of Rochester School of Medicine | Rochester, NY\nDoctor of Medicine | 2021"
-  },
-  {
-    "objectID": "cv.html#professional-experience",
-    "href": "cv.html#professional-experience",
-    "title": "Curriculum Vitae",
-    "section": "",
-    "text": "Hematology and Oncology Fellow | University of Chicago | 2024-Present\nInternal Medicine Resident | Loyola University Medical Center | 2021-2024\nBioinformatician | SEngine Precision Medicine | 2015-2017\nResearch Assistant | Fred Hutchinson Cancer Research Center | 2014-2015"
-  },
-  {
-    "objectID": "cv.html#selected-peer-reviewed-publications",
-    "href": "cv.html#selected-peer-reviewed-publications",
-    "title": "Curriculum Vitae",
-    "section": "Selected Peer-Reviewed Publications",
-    "text": "Selected Peer-Reviewed Publications\nShaw R, et al. “Assessing AML-based risk criteria in patients with accelerated/blast-phase MPN treated with less-intensive therapy.” Blood Advances. 2025. [PubMed]\nShaw R, et al. “Assessing the Predictive Value of Methicillin-Resistant Staphylococcus aureus Nares Colonization Among Transplant Recipients and Patients With Neutropenia.” Open Forum Infectious Disease. 2024. [Pubmed]\nShaw R, et al. “Multicenter analysis of immunosuppressive medications on the risk of malignancy following adult solid organ transplantation.” Frontiers in Oncology. 2023. [Pubmed]\nShaw R, et al. “Stacking Machine Learning Algorithms for Biomarker-Based Preoperative Diagnosis of a Pelvic Mass.” Cancers (Basel). 2022. [Pubmed]"
-  },
-  {
-    "objectID": "cv.html#section-3",
-    "href": "cv.html#section-3",
-    "title": "Curriculum Vitae",
-    "section": "",
-    "text": "Download Full CV (PDF)"
-  },
-  {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Current Research",
-    "section": "",
-    "text": "Adoptive Cell Therapy and the Microbiome\nI am currently working in the lab of Tom Gajewski, MD, PhD, at the University of Chicago, studying the role of the gut microbiome in modulating response to adoptive T cell therapy. I am using a couple of different models, including a transgenic mouse model with live biotherapeutic products. Our goal is to identify specific microbial taxa and metabolites that can enhance anti-tumor immunity and improve treatment outcomes.\n\n\n\nDifferential stool species among CAR-T recipients\n\n\n\n\nMachine Learning for CAR-T Outcomes\nI currently lead an ongoing CIBMTR study, prediciting response and toxicity for patients with relapsed/refractory large B-cell lymphoma treated with CD19 CAR-T therapy. This study is aimed at identifying clinical and molecular biomarkers that can help guide treatment decisions and improve patient outcomes. It leverages a large multi-national database to ensure robust and generalizable findings.\n\n\n\nMachine learning ensemble stack\n\n\n\n\nClinical Trial: Lactulose and Immune Checkpoint Inhibitors\nI recently wrote a Phase I/II clinical trial that repurposes an FDA-approved medication in addition to immune checkpoint inhibitors. Phase I is tumor agnostic, focusing on the stool microbial and metabolomic changes while Phase II is focused on ICI-refractory melanoma and objective response rate. The trial aims to evaluate whether modulating the gut microbiome can enhance the efficacy of immunotherapy and improve patient outcomes.\n\n\n\nClinical trial schema"
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Welcome to my website!",
@@ -61,5 +19,54 @@
     "title": "Welcome to my website!",
     "section": "",
     "text": "Mom’s 70th Birthday in Mexico City!\n\n\n\nConnect with Me"
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Current Research",
+    "section": "",
+    "text": "Adoptive Cell Therapy and the Microbiome\nI am currently working in the lab of Tom Gajewski, MD, PhD, at the University of Chicago, studying the role of the gut microbiome in modulating response to adoptive T cell therapy. I am using a couple of different models, including a transgenic mouse model with live biotherapeutic products. Our goal is to identify specific microbial taxa and metabolites that can enhance anti-tumor immunity and improve treatment outcomes.\n\n\n\nDifferential stool species among CAR-T recipients\n\n\n\n\nMachine Learning for CAR-T Outcomes\nI currently lead an ongoing CIBMTR study, prediciting response and toxicity for patients with relapsed/refractory large B-cell lymphoma treated with CD19 CAR-T therapy. This study is aimed at identifying clinical and molecular biomarkers that can help guide treatment decisions and improve patient outcomes. It leverages a large multi-national database to ensure robust and generalizable findings.\n\n\n\nMachine learning ensemble stack\n\n\n\n\nClinical Trial: Lactulose and Immune Checkpoint Inhibitors\nI recently wrote a Phase I/II clinical trial that repurposes an FDA-approved medication in addition to immune checkpoint inhibitors. Phase I is tumor agnostic, focusing on the stool microbial and metabolomic changes while Phase II is focused on ICI-refractory melanoma and objective response rate. The trial aims to evaluate whether modulating the gut microbiome can enhance the efficacy of immunotherapy and improve patient outcomes.\n\n\n\nClinical trial schema"
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Curriculum Vitae",
+    "section": "",
+    "text": "Hematology and Oncology Fellowship | University of Chicago | 2024–2027\nInternal Medicine Residency | Loyola University Medical Center | 2021–2024\nUniversity of Rochester School of Medicine | Rochester, NY Doctor of Medicine | 2021\nWhitman College | Walla Walla, WA BA, Biochemistry, Biophysics, and Molecular Biology | 2014\n\n\n\nPostdoctoral Research Fellow | University of Chicago | 2025–Present Microbiome- and metabolite-based strategies to enhance CAR-T cell therapy; designed a 10-strain live biotherapeutic and authored FDA-authorized IND 32709 for a first-in-human trial (PI: Thomas Gajewski, MD, PhD)\nResearch Scholar | Loyola University Medical Center | 2022–2024 Machine learning prediction of toxicity and outcomes after CAR-T therapy\nMachine Learning Fellow | University of Rochester Medical Center | 2019–2021 Stacked machine learning models for biomarker-based preoperative diagnosis of pelvic masses\nResearch Fellow and Bioinformatician | SEngine / Cure First | 2016–2019 Functional genomic and drug combination screens in patient-derived organoids\nResearch Assistant | Fred Hutchinson Cancer Research Center | 2014–2016 Functional genomic screens in patient-derived ovarian and head and neck cancer models\n\n\n\nMICRO-CART (Microbiome Intervention for CAR-T Optimization and Response) | IND and protocol author; incoming PI | FDA IND 32709 | NCT07871747\nCheckpoint Inhibitor Immunotherapy in Combination with Lactulose in Advanced Cancer | Phase I/II | Co-investigator | NCT07354100"
+  },
+  {
+    "objectID": "cv.html#education",
+    "href": "cv.html#education",
+    "title": "Curriculum Vitae",
+    "section": "",
+    "text": "Hematology and Oncology Fellowship | University of Chicago | 2024–2027\nInternal Medicine Residency | Loyola University Medical Center | 2021–2024\nUniversity of Rochester School of Medicine | Rochester, NY Doctor of Medicine | 2021\nWhitman College | Walla Walla, WA BA, Biochemistry, Biophysics, and Molecular Biology | 2014"
+  },
+  {
+    "objectID": "cv.html#research-experience",
+    "href": "cv.html#research-experience",
+    "title": "Curriculum Vitae",
+    "section": "",
+    "text": "Postdoctoral Research Fellow | University of Chicago | 2025–Present Microbiome- and metabolite-based strategies to enhance CAR-T cell therapy; designed a 10-strain live biotherapeutic and authored FDA-authorized IND 32709 for a first-in-human trial (PI: Thomas Gajewski, MD, PhD)\nResearch Scholar | Loyola University Medical Center | 2022–2024 Machine learning prediction of toxicity and outcomes after CAR-T therapy\nMachine Learning Fellow | University of Rochester Medical Center | 2019–2021 Stacked machine learning models for biomarker-based preoperative diagnosis of pelvic masses\nResearch Fellow and Bioinformatician | SEngine / Cure First | 2016–2019 Functional genomic and drug combination screens in patient-derived organoids\nResearch Assistant | Fred Hutchinson Cancer Research Center | 2014–2016 Functional genomic screens in patient-derived ovarian and head and neck cancer models"
+  },
+  {
+    "objectID": "cv.html#clinical-trials",
+    "href": "cv.html#clinical-trials",
+    "title": "Curriculum Vitae",
+    "section": "",
+    "text": "MICRO-CART (Microbiome Intervention for CAR-T Optimization and Response) | IND and protocol author; incoming PI | FDA IND 32709 | NCT07871747\nCheckpoint Inhibitor Immunotherapy in Combination with Lactulose in Advanced Cancer | Phase I/II | Co-investigator | NCT07354100"
+  },
+  {
+    "objectID": "cv.html#selected-publications",
+    "href": "cv.html#selected-publications",
+    "title": "Curriculum Vitae",
+    "section": "Selected Publications",
+    "text": "Selected Publications\nShaw R, Olson D. “Timing Is Not Everything: Reassessing Chrono-Immunotherapy in Clinical Practice.” JCO Oncology Practice. 2026. [PubMed]\nAmouzegar A*, Shaw R*, et al. “Stepping on the Gas or Hitting the Brakes: Response-Driven Therapy for Melanoma.” ASCO Educational Book. 2026. [PubMed]\nShaw R, et al. “Assessing AML-based risk criteria in patients with accelerated/blast-phase MPN treated with less-intensive therapy.” Blood Advances. 2025. [PubMed]\nShaw R, et al. “Assessing the Predictive Value of Methicillin-Resistant Staphylococcus aureus Nares Colonization Among Transplant Recipients and Patients With Neutropenia.” Open Forum Infectious Diseases. 2024. [PubMed]\nShaw R, et al. “Multicenter analysis of immunosuppressive medications on the risk of malignancy following adult solid organ transplantation.” Frontiers in Oncology. 2023. [PubMed]\nShaw R, et al. “Stacking Machine Learning Algorithms for Biomarker-Based Preoperative Diagnosis of a Pelvic Mass.” Cancers (Basel). 2022. [PubMed]\nLui GY*, Shaw R*, et al. “Functional genomic screens identify SRC, BET, and BCL2 family inhibitors as novel synergistic drug combinations with the PARP inhibitor rucaparib in patient-derived ovarian cancer cells.” EBioMedicine. 2020. [PubMed]"
+  },
+  {
+    "objectID": "cv.html#section-3",
+    "href": "cv.html#section-3",
+    "title": "Curriculum Vitae",
+    "section": "",
+    "text": "Download Full CV (PDF)"
   }
 ]
